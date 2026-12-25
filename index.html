@@ -317,7 +317,11 @@
           <div class="slider-top"><span>Proposals, decks &amp; follow-up admin (hrs/week)</span><span class="slider-val" id="v3">4 hrs</span></div>
           <input type="range" id="s3" min="0" max="20" value="4">
         </div>
-        <p class="form-note">Estimate assumes a conservative 55% admin time reduction with human-in-the-loop review (not 100% autopilot). Actual results depend on your workflow.</p>
+        <div class="slider-row">
+          <div class="slider-top"><span>Assumed share of admin time that can be reclaimed</span><span class="slider-val" id="v4">55%</span></div>
+          <input type="range" id="s4" min="0" max="80" value="55">
+        </div>
+        <p class="form-note">Planning scenario only. Adjust the assumed share above; this is not a measured customer result or a savings guarantee. Actual results must be established from a pilot baseline and post-implementation measurements.</p>
       </div>
       <div class="calc-result">
         <div class="calc-big" id="outWeek">8.3 hrs</div>
@@ -337,7 +341,7 @@
     <div class="sec-head">
       <div class="sec-kicker">Working 60-Second Workflow Demo</div>
       <h2>See "AI drafts, you approve" in action</h2>
-      <p>Try this live example using fictional data from <em>Bow Valley Plumbing &amp; Heating</em> (made-up sample office). Click through how one incoming email turns into an approved reply and a clean weekly log.</p>
+      <p>Try this front-end illustration using fictional data from <em>Bow Valley Plumbing &amp; Heating</em> (made-up sample office). It demonstrates the approval step only: no email is sent and no external sheet is updated.</p>
     </div>
     <div class="demo-shell">
       <div class="demo-bar">
@@ -475,22 +479,24 @@ Hi there, our 12-year-old water heater is leaking slowly from the base. Do you i
         <p><strong>Optional next step:</strong> 20% off your first fixed-scope pilot sprint if you want us to build it.</p>
       </div>
     </div>
-    <form id="contactForm">
+    <form id="contactForm" name="workflow-check" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
+      <input type="hidden" name="form-name" value="workflow-check">
+      <p style="display:none;"><label>Leave this field blank: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <div>
         <label for="fName">Your Name</label>
-        <input id="fName" type="text" required placeholder="Alex Patel">
+        <input id="fName" name="name" type="text" required autocomplete="name" placeholder="Alex Patel">
       </div>
       <div>
         <label for="fEmail">Work Email</label>
-        <input id="fEmail" type="email" required placeholder="alex@company.ca">
+        <input id="fEmail" name="email" type="email" required autocomplete="email" placeholder="alex@company.ca">
       </div>
       <div>
         <label for="fBiz">Business Name</label>
-        <input id="fBiz" type="text" required placeholder="Maple Ridge Plumbing">
+        <input id="fBiz" name="business" type="text" required autocomplete="organization" placeholder="Maple Ridge Plumbing">
       </div>
       <div>
         <label for="fProv">Province / Territory</label>
-        <select id="fProv" required>
+        <select id="fProv" name="province" required>
           <option value="">Select province...</option>
           <option>Alberta</option><option>British Columbia</option><option>Manitoba</option>
           <option>New Brunswick</option><option>Newfoundland and Labrador</option><option>Nova Scotia</option>
@@ -500,7 +506,7 @@ Hi there, our 12-year-old water heater is leaking slowly from the base. Do you i
       </div>
       <div class="full">
         <label for="fInd">Industry</label>
-        <select id="fInd" required>
+        <select id="fInd" name="industry" required>
           <option value="">Select industry...</option>
           <option>Trades &amp; Field Services (Plumbing, HVAC, Electrical, Reno)</option>
           <option>Cleaning, Landscaping &amp; Property Services</option>
@@ -513,11 +519,11 @@ Hi there, our 12-year-old water heater is leaking slowly from the base. Do you i
       </div>
       <div class="full">
         <label for="fNote">Biggest weekly time sink (optional)</label>
-        <textarea id="fNote" rows="3" placeholder="e.g., answering repeat quote emails, pulling weekly job &amp; invoice numbers into Excel..."></textarea>
+        <textarea id="fNote" name="time_sink" rows="3" maxlength="1000" placeholder="e.g., answering repeat quote emails, pulling weekly job &amp; invoice numbers into Excel..."></textarea>
       </div>
       <div class="full">
         <button type="submit" class="btn btn-primary" style="width:100%;">Open Pre-Filled Request Email to Relyntric</button>
-        <p class="form-note" id="formMsg" style="margin-top:10px;">Opens your email app addressed to relyntric@outlook.com with your details ready to send (zero third-party tracking).</p>
+        <p class="form-note" style="margin-top:10px;">Business inquiries only. Do not submit client files, confidential customer information, passwords, payment details or health information. By submitting, you are asking Relyntric to use these details to respond to your inquiry.</p>
       </div>
     </form>
   </div>
@@ -634,14 +640,16 @@ function updateCalc() {
   document.getElementById('v1').textContent = h1 + ' hrs';
   document.getElementById('v2').textContent = h2 + ' hrs';
   document.getElementById('v3').textContent = h3 + ' hrs';
-  const savedWeek = (h1 + h2 + h3) * 0.55;
+  const savingsRate = +document.getElementById('s4').value / 100;
+  document.getElementById('v4').textContent = Math.round(savingsRate * 100) + '%';
+  const savedWeek = (h1 + h2 + h3) * savingsRate;
   const savedMonth = Math.round(savedWeek * 4.33);
   const savedDays = Math.round((savedWeek * 52) / 8);
   document.getElementById('outWeek').textContent = savedWeek.toFixed(1) + ' hrs';
   document.getElementById('outMonth').textContent = savedMonth + ' hrs';
   document.getElementById('outDays').textContent = savedDays + ' days';
 }
-['s1','s2','s3'].forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
+['s1','s2','s3','s4'].forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
 updateCalc();
 
 const btnDraft = document.getElementById('btnDraft');
@@ -675,14 +683,14 @@ Lead: Sarah M. | Area: NW Calgary | Job: Tankless quote (leaking 12-yr tank) | S
 
 btnApprove.addEventListener('click', () => {
   document.getElementById('ds3').classList.add('on');
-  demoStatus.textContent = 'Approved by human · Reply sent & logged!';
+  demoStatus.textContent = 'Demo approval recorded locally — no email sent and no external sheet was changed.';
   demoStatus.className = 'status-pill ok';
   btnApprove.disabled = true;
   btnApprove.style.opacity = '0.6';
 });
 
 btnReset.addEventListener('click', () => {
-  draftOut.textContent = 'Click "Generate Approval-First Draft" to see how Relyntric prepares a natural reply in the owner\'s voice and logs the lead—without sending anything automatically.';
+  draftOut.textContent = 'Click "Generate Approval-First Draft" to see a fictional example. This front-end demo does not send email or write to a spreadsheet.';
   btnApprove.disabled = true;
   btnApprove.style.opacity = '0.5';
   btnApprove.style.cursor = 'not-allowed';
@@ -692,19 +700,8 @@ btnReset.addEventListener('click', () => {
   demoStatus.className = 'status-pill';
 });
 
-document.getElementById('contactForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const name = document.getElementById('fName').value.trim();
-  const email = document.getElementById('fEmail').value.trim();
-  const biz = document.getElementById('fBiz').value.trim();
-  const prov = document.getElementById('fProv').value;
-  const ind = document.getElementById('fInd').value;
-  const note = document.getElementById('fNote').value.trim() || '(none added)';
-  const subj = encodeURIComponent(`Free 15-Min Workflow Check — ${biz} (${prov})`);
-  const body = encodeURIComponent(`Hi Relyntric,\n\nI'd like to book a Free 15-Min Workflow Check + 1-Page Blueprint.\n\nName: ${name}\nEmail: ${email}\nBusiness: ${biz}\nProvince: ${prov}\nIndustry: ${ind}\nBiggest weekly time sink: ${note}\n`);
-  window.location.href = `mailto:relyntric@outlook.com?subject=${subj}&body=${body}`;
-  document.getElementById('formMsg').textContent = 'Your email app should open with your request pre-filled to relyntric@outlook.com.';
-});
+// Native POST submission is handled by Netlify Forms after form detection is enabled.
+
 </script>
 </body>
 </html>
