@@ -16,9 +16,9 @@ See [DEPLOY-DNS-GUIDE.md](DEPLOY-DNS-GUIDE.md) for the deployment and domain set
 
 ## Important launch notes
 
-The current homepage contact form opens a pre-filled email in the visitor's email application; it does not submit to a hosted form service. The interactive workflow demo is illustrative and does not send messages or write to an external spreadsheet. Verify these behaviours and update the site copy before treating the page as a live lead-capture system.
+The review branch adds Netlify Forms-ready contact markup and a branded `thank-you.html` page. This is not active until Netlify form detection is enabled, notifications are configured, and a test submission is verified. The interactive workflow demo is illustrative: it records approval only in the browser UI and does not send messages or write to an external spreadsheet.
 
-The site contains a legacy link to a PDF checklist. A Netlify redirect is configured to send that URL to the existing HTML checklist until a real PDF is added.
+The site contains a legacy link to a PDF checklist. A Netlify redirect sends that URL to the existing HTML checklist until a real PDF is added. The calculator's savings percentage is adjustable and remains an illustrative planning assumption, not measured performance.
 
 ## Repository safety
 
