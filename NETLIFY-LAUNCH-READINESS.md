@@ -17,6 +17,8 @@ Audit scope: the current `main` branch at the time this document was prepared. T
 
 - `netlify.toml`: static-site publish directory and domain-level redirects from both `.ca` hosts to the primary `.com` host; legacy PDF URL redirects to the existing HTML checklist.
 - `robots.txt` and `sitemap.xml`: minimal search-engine discovery files for the homepage and checklist.
+- `index.html`: Netlify Forms-ready contact form with named fields, a honeypot, a no-sensitive-data warning, and a branded success-page route; demo copy now makes clear that no email or external sheet is changed; the savings percentage is user-adjustable and labelled as a planning scenario.
+- `thank-you.html`: branded post-submission confirmation page.
 - `DEPLOY-DNS-GUIDE.md`: Netlify-specific deployment steps and DNS safeguards.
 - `README.md`: current hosting target and known behaviour notes.
 
@@ -26,24 +28,27 @@ These files are a review proposal. They do not connect domains, change registrar
 
 ### Contact capture
 
-Replace the current mailto-only interaction with a real form submission mechanism. For Netlify Forms:
+The review branch now contains Netlify Forms markup in `index.html`, named fields, a honeypot, a no-sensitive-data warning, and `thank-you.html`. This is prepared but not active until the site is deployed to Netlify and form detection is enabled.
+
+Before production:
 
 1. Enable form detection in the Netlify site settings.
-2. Add `name`, `method="POST"`, `data-netlify="true"`, and a unique form name to the HTML form.
-3. Give every input/select/textarea a unique `name`.
-4. Include a hidden `form-name` input and a honeypot field configured with `netlify-honeypot`.
-5. Add a success page and configure form notifications.
-6. Submit a test inquiry and verify it appears in the Netlify submissions dashboard and that the notification arrives.
+2. Deploy the branch to a non-production preview first and confirm Netlify detects the `workflow-check` form.
+3. Configure a notification destination in Netlify; do not assume a notification is active merely because form markup exists.
+4. Submit a test inquiry using synthetic details, then verify the submission appears in Netlify and the configured notification arrives.
+5. Publish a clear privacy notice describing the form processor, use, access, retention and deletion process before collecting real inquiries.
+
+The form is for business inquiries only. Do not request client files or sensitive personal information in this initial form.
 
 Do not ask visitors to put customer files, patient information, passwords, payment details, or other sensitive information in the first-contact form. Publish a clear privacy notice that identifies the form processor and how the information will be used and retained.
 
 ### Demo integrity
 
-The demo is sample-only. The approval click must say something like: "Demo approval recorded locally. No email was sent and no external sheet was changed." Do not imply that an actual customer communication or integration occurred.
+The review branch updates the demo text to say approval is recorded locally and that no email is sent or external sheet changed. The demo remains illustrative; do not imply an actual customer communication or integration occurred.
 
 ### Calculator integrity
 
-Replace the hard-coded 55% with a user-adjustable scenario percentage and label all outputs as estimates. Do not describe the numbers as measured savings until a real pilot produces baseline and post-implementation data.
+The review branch makes the assumed savings percentage user-adjustable and labels it as a planning scenario. Do not describe the numbers as measured savings until a real pilot produces baseline and post-implementation data.
 
 ### Commercial claims
 
