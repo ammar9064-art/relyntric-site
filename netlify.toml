@@ -1,0 +1,36 @@
+[build]
+  publish = "."
+
+# The .ca domains must first be assigned to this Netlify site as domain aliases.
+# Redirect both schemes so the canonical destination is always HTTPS on .com.
+[[redirects]]
+  from = "http://relyntric.ca/*"
+  to = "https://relyntric.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://relyntric.ca/*"
+  to = "https://relyntric.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.relyntric.ca/*"
+  to = "https://relyntric.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.relyntric.ca/*"
+  to = "https://relyntric.com/:splat"
+  status = 301
+  force = true
+
+# The existing homepage links to a PDF that is not in the repository yet.
+# Redirect that legacy path to the existing browser/print-friendly HTML checklist.
+[[redirects]]
+  from = "/relyntric-admin-time-leak-checklist.pdf"
+  to = "/relyntric-admin-time-leak-checklist.html"
+  status = 301
+  force = true
