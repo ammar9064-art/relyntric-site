@@ -49,10 +49,9 @@ After DNS verification:
 
 ## 5. Launch gates before sharing the website
 
-- Replace the mailto-only contact form with a real submission route (for example, Netlify Forms) and test a submission in the Netlify dashboard.
-- Configure form notifications and a clear privacy notice before collecting visitor details.
-- Make sure each form control has a unique `name` attribute. Netlify Forms requires form detection to be enabled in the site settings and the deployed HTML form to use `data-netlify="true"` (or `netlify`).
-- Add the Netlify honeypot field and a human-readable success page.
+- The review branch now includes a Netlify Forms-ready `workflow-check` form, named controls, a honeypot, and `thank-you.html`. After deploying a preview, enable Netlify form detection, verify that the form is detected, configure notifications, and test a synthetic inquiry end to end.
+- Publish a clear privacy notice covering the processor, purpose, access, retention and deletion before collecting real visitor details.
+- Do not ask visitors for customer files, passwords, payment details, health information or other sensitive data in the first-contact form.
 - Correct the demo's success message so it never implies a real email was sent or a spreadsheet was updated when it only changes local page state.
 - Replace the calculator's fixed 55% time-saving assumption with an editable, clearly labelled scenario assumption; never present the result as a measured customer result.
 - Confirm the 20% promotion and 48-hour blueprint promise are deliverable before advertising them.
