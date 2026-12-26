@@ -1,0 +1,21 @@
+# Relyntric
+
+> Relyntric is a one-person business based in Calgary, Alberta, working remotely with trades, field service and industrial service companies across Canada. It sets up small, checkable admin workflows: quote replies, weekly checks that match finished jobs to invoices, and follow-ups on open quotes. Every reply and follow-up is prepared as a draft, and a person at the company reviews, edits and sends it.
+
+Relyntric works with plumbing, HVAC and refrigeration, electrical, mechanical, industrial service and other commercial field service companies. It starts from the email, spreadsheets and job software a company already uses. Relyntric does not take on alcohol, gambling or interest-based lending businesses, and oil and gas work is off the list for now.
+
+How to start: a free 15-minute workflow check, followed by a one-page blueprint. If the company wants something built after that, the price is one fixed price in Canadian dollars, with the scope in writing, before work starts. New clients get 20% off their first pilot. A pilot starts by timing a normal week and ends by timing another one, so the company can judge whether the workflow is worth keeping.
+
+Contact: relyntric@outlook.com
+
+## Pages
+
+- [Relyntric home](https://relyntric.com/): Services (invoicing checks, quote replies, follow-ups), a sample walkthrough, an hours-back calculator, pricing basics, FAQ and the free workflow check request form.
+- [Workflow and AI automation in Calgary](https://relyntric.com/workflow-ai-automation-calgary/): Where Calgary trades and field service companies can start, how seasonal busy periods affect admin, how a pilot runs, and when not to automate.
+- [How much does business automation cost in Canada? (2026 CAD guide)](https://relyntric.com/business-automation-cost-canada/): Published 2026 prices from Canadian automation providers, what moves the price, setup and monthly fees, and how to tell if one workflow is worth paying for.
+- [Data handling and privacy practices](https://relyntric.com/data-handling-privacy/): What Relyntric collects through the website, who processes it, how long it is kept, and how client files are agreed and handled.
+
+## Optional
+
+- [Admin time-leak checklist (PDF)](https://relyntric.com/relyntric-admin-time-leak-checklist.pdf): A free checklist for spotting admin time lost to quotes, invoices and follow-ups.
+- [Sitemap](https://relyntric.com/sitemap.xml)
