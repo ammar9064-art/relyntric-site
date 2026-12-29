@@ -358,3 +358,6 @@ html{scroll-behavior:auto}
 .hero .eyebrow .dot{display:none}
 .hero-visual>img{object-position:42% center}
 }
+
+/* 2026-12-28: nine-link main nav wraps instead of overflowing on narrower screens */
+.top nav{flex-wrap:wrap;row-gap:4px}
